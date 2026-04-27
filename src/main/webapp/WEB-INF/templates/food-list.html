@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách món ăn</title>
+    <style>
+        table { width: 80%; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .food-img { width: 100px; height: auto; }
+    </style>
+</head>
+<body>
+<h2>Thực Đơn Nhà Hàng</h2>
+
+<a th:href="@{/food/add}">+ Thêm món ăn mới</a>
+<br><br>
+
+<table>
+    <thead>
+    <tr>
+        <th>STT</th>
+        <th>Tên món</th>
+        <th>Danh mục</th>
+        <th>Giá</th>
+        <th>Hình ảnh</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="food : ${foods}">
+        <td th:text="${food.name}">Tên món</td>
+        <td th:text="${food.category}">Danh mục</td>
+        <td th:text="${#numbers.formatDecimal(food.price, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">0 VNĐ</td>
+        <td>
+            <img th:src="@{'/display-image/' + ${food.imageUrl}}"
+                 class="food-img" alt="food image"/>
+        </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(foods)}">
+        <td colspan="5" style="text-align: center;">Chưa có món ăn nào.</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
